@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driving Practice Test — 4 Sets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef1f6;
+      --surface: #ffffff;
+      --surface-elevated: #f4f6f9;
+      --border: #dce3ed;
+      --text: #1a2332;
+      --text-muted: #5c6b7f;
+      --accent: #1e6fd9;
+      --accent-dim: #1558b0;
+      --success: #0d8a5b;
+      --danger: #c53030;
+      --warning: #b45309;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% -15%, rgba(30, 111, 217, 0.09), transparent),
+        radial-gradient(ellipse 80% 50% at 100% 100%, rgba(13, 138, 91, 0.05), transparent);
+      margin: 0;
+      padding: 0 0 48px;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, var(--shadow);
+    }
+
+    .top-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand strong {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .timer svg {
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .timer.warning {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: var(--warning);
+    }
+
+    .timer.danger {
+      border-color: var(--danger);
+      background: #fef2f2;
+      color: var(--danger);
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: 0.85; }
+    }
+
+    .progress-wrap {
+      min-width: 140px;
+    }
+
+    .progress-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card strong {
+      color: var(--text);
+    }
+
+    .intro-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .intro-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .question {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+
+    .question:focus-within {
+      border-color: rgba(30, 111, 217, 0.45);
+      box-shadow: 0 0 0 3px rgba(30, 111, 217, 0.12);
+    }
+
+    .question h3 {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .options label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 0 0 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .options label:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .options label:hover {
+      background: rgba(30, 111, 217, 0.06);
+      border-color: rgba(30, 111, 217, 0.28);
+    }
+
+    .options input[type="radio"] {
+      margin: 3px 0 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .options span {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .question-set.quiz-submitted .feedback {
+      display: block;
+    }
+
+    .feedback.correct {
+      background: #ecfdf5;
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .feedback.incorrect {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.1s, filter 0.15s;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #3b82f6, var(--accent-dim));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(30, 111, 217, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    .result.visible {
+      display: block;
+    }
+
+    .result .sub {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .time-up-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      text-align: center;
+      border-radius: var(--radius);
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .time-up-banner.visible {
+      display: block;
+    }
+
+    .question-set.quiz-submitted .options label {
+      pointer-events: none;
+    }
+
+    .question-set.quiz-submitted .options input {
+      cursor: default;
+    }
+
+    .set-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .set-tab {
+      font-family: inherit;
+      padding: 12px 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .set-tab:hover {
+      border-color: rgba(30, 111, 217, 0.4);
+      background: var(--surface-elevated);
+    }
+
+    .set-tab.active {
+      border-color: var(--accent);
+      background: rgba(30, 111, 217, 0.08);
+      box-shadow: 0 0 0 2px rgba(30, 111, 217, 0.2);
+    }
+
+    .set-tab.done:not(.active) {
+      border-color: #6ee7b7;
+      background: #ecfdf5;
+    }
+
+    .set-range {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .question-set {
+      display: none;
+    }
+
+    .question-set.active {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .top-bar-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .stats {
+        justify-content: space-between;
+      }
+
+      .progress-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .set-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <strong>Driving practice test</strong>
+        <span id="brandSubtitle">Set 1 of 4 · Questions 1–10</span>
+      </div>
+      <div class="stats">
+        <div class="timer" id="timer" title="Time remaining">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span id="timerDisplay">12:30</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label" id="progressLabel">This set</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="intro-card">
+      <h1>Practice quiz — four sets</h1>
+      <p>
+        The full bank is split into <strong>four sets of 10 questions</strong>. Choose a set with the tabs below.
+        Each set has a <strong>12½-minute</strong> timer (50 minutes total if you do all four). Submit scores one set at a time; switch tabs to practice another block.
+      </p>
+    </div>
+
+    <div id="timeUpBanner" class="time-up-banner" role="alert">Time is up — your quiz has been submitted.</div>
+
+    <form id="quizForm">
+      <div class="set-tabs" role="tablist" aria-label="Question sets">
+        <button type="button" class="set-tab active" data-set="1" role="tab" aria-selected="true" id="tab-1">Set 1<span class="set-range">Q 1–10</span></button>
+        <button type="button" class="set-tab" data-set="2" role="tab" aria-selected="false" id="tab-2">Set 2<span class="set-range">Q 11–20</span></button>
+        <button type="button" class="set-tab" data-set="3" role="tab" aria-selected="false" id="tab-3">Set 3<span class="set-range">Q 21–30</span></button>
+        <button type="button" class="set-tab" data-set="4" role="tab" aria-selected="false" id="tab-4">Set 4<span class="set-range">Q 31–40</span></button>
+      </div>
+      <div class="question-set active" data-set="1">
+      <div class="question">
+        <h3>1. A vehicle crosses the center line and enters your lane, coming directly toward you. What should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a" /><span>a. Attempt an emergency stop.</span></label>
+          <label><input type="radio" name="q1" value="b" /><span>b. Stop only if there is enough room to do so and you cannot safely leave the roadway.</span></label>
+          <label><input type="radio" name="q1" value="c" /><span>c. Stop only if the oncoming driver does not appear to see you.</span></label>
+        </div>
+        <div id="f1" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>2. What does a flashing yellow traffic signal indicate?</h3>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a" /><span>a. Proceed with caution.</span></label>
+          <label><input type="radio" name="q2" value="b" /><span>b. Come to a complete stop.</span></label>
+          <label><input type="radio" name="q2" value="c" /><span>c. Pedestrian crossing ahead.</span></label>
+        </div>
+        <div id="f2" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>3. At an intersection, you notice a large truck signaling to turn. Since the truck will be turning in your direction, what is the safest action?</h3>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a" /><span>a. Be aware that large trucks make wide turns.</span></label>
+          <label><input type="radio" name="q3" value="b" /><span>b. Flash your headlights so the truck driver notices you.</span></label>
+          <label><input type="radio" name="q3" value="c" /><span>c. Signal to the truck driver that it is safe to turn.</span></label>
+        </div>
+        <div id="f3" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>4. What is the effect of consuming one alcoholic drink, such as a bottle of beer or a glass of wine?</h3>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a" /><span>a. It improves your judgment and reaction time.</span></label>
+          <label><input type="radio" name="q4" value="b" /><span>b. It can reduce your ability to operate a motor vehicle.</span></label>
+          <label><input type="radio" name="q4" value="c" /><span>c. It has no effect on your driving ability.</span></label>
+        </div>
+        <div id="f4" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>5. You are driving during heavy snowfall, and your mobile phone rings. What should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a" /><span>a. Let the phone ring without answering.</span></label>
+          <label><input type="radio" name="q5" value="b" /><span>b. Slow down before answering the phone.</span></label>
+          <label><input type="radio" name="q5" value="c" /><span>c. Answer the phone immediately.</span></label>
+        </div>
+        <div id="f5" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>6. When must you yield the right-of-way to an oncoming vehicle?</h3>
+        <div class="options">
+          <label><input type="radio" name="q6" value="a" /><span>a. When driving straight ahead.</span></label>
+          <label><input type="radio" name="q6" value="b" /><span>b. When navigating a traffic circle.</span></label>
+          <label><input type="radio" name="q6" value="c" /><span>c. When making a left turn.</span></label>
+        </div>
+        <div id="f6" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>7. If all or part of a highway lane is closed for construction, maintenance, or surveying, what is the default speed limit?</h3>
+        <div class="options">
+          <label><input type="radio" name="q7" value="a" /><span>a. 35 miles per hour, unless otherwise posted.</span></label>
+          <label><input type="radio" name="q7" value="b" /><span>b. 45 miles per hour, unless otherwise posted.</span></label>
+          <label><input type="radio" name="q7" value="c" /><span>c. 55 miles per hour, unless otherwise posted.</span></label>
+        </div>
+        <div id="f7" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>8. If your vehicle begins to skid, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q8" value="a" /><span>a. Maintain steady pressure on the accelerator.</span></label>
+          <label><input type="radio" name="q8" value="b" /><span>b. Hold the steering wheel firmly and avoid turning until the skid stops.</span></label>
+          <label><input type="radio" name="q8" value="c" /><span>c. Turn the front wheels in the direction you want the vehicle to go.</span></label>
+        </div>
+        <div id="f8" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>9. Blind spots are areas around your vehicle that cannot be seen using rearview mirrors. To reduce the risk when changing lanes, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q9" value="a" /><span>a. Turn your head to check areas not visible in the mirrors.</span></label>
+          <label><input type="radio" name="q9" value="b" /><span>b. Install convex mirrors to provide a wider view.</span></label>
+          <label><input type="radio" name="q9" value="c" /><span>c. Ensure your vehicle has two rearview mirrors.</span></label>
+        </div>
+        <div id="f9" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>10. You are driving on a freeway and it begins to rain. To maintain a safe following distance, you should increase the distance between your vehicle and:</h3>
+        <div class="options">
+          <label><input type="radio" name="q10" value="a" /><span>a. The side of the road.</span></label>
+          <label><input type="radio" name="q10" value="b" /><span>b. The vehicle in front of you.</span></label>
+          <label><input type="radio" name="q10" value="c" /><span>c. The center divider.</span></label>
+        </div>
+        <div id="f10" class="feedback"></div>
+      </div>
+      </div>
+      <div class="question-set" data-set="2">
+      <div class="question">
+        <h3>11. When driving during snowfall in daylight, which lights should you use?</h3>
+        <div class="options">
+          <label><input type="radio" name="q11" value="a" /><span>a. Use your vehicle’s low-beam headlights.</span></label>
+          <label><input type="radio" name="q11" value="b" /><span>b. Use your vehicle’s high-beam headlights.</span></label>
+          <label><input type="radio" name="q11" value="c" /><span>c. Use your vehicle’s parking lights.</span></label>
+        </div>
+        <div id="f11" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>12. How should you adjust the left outside rearview mirror?</h3>
+        <div class="options">
+          <label><input type="radio" name="q12" value="a" /><span>a. So you can see the left rear tire from your normal driving position.</span></label>
+          <label><input type="radio" name="q12" value="b" /><span>b. So you can see the rear window of your vehicle.</span></label>
+          <label><input type="radio" name="q12" value="c" /><span>c. So you can just see the left edge of your vehicle.</span></label>
+        </div>
+        <div id="f12" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>13. When passing another vehicle, when should you return to the right lane?</h3>
+        <div class="options">
+          <label><input type="radio" name="q13" value="a" /><span>a. When you are at least 50 feet ahead of the vehicle you passed.</span></label>
+          <label><input type="radio" name="q13" value="b" /><span>b. When you can see both headlights of the passed vehicle in your rearview mirror.</span></label>
+          <label><input type="radio" name="q13" value="c" /><span>c. When the other driver signals that it is safe.</span></label>
+        </div>
+        <div id="f13" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>14. When approaching a pedestrian who is crossing the street using a white cane or guided by a service animal, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q14" value="a" /><span>a. Continue driving but be prepared to stop.</span></label>
+          <label><input type="radio" name="q14" value="b" /><span>b. Stop and yield the right-of-way.</span></label>
+          <label><input type="radio" name="q14" value="c" /><span>c. Sound your horn and proceed slowly.</span></label>
+        </div>
+        <div id="f14" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>15. If all four of your vehicle’s tires are on a wet road surface, what is most likely to happen?</h3>
+        <div class="options">
+          <label><input type="radio" name="q15" value="a" /><span>a. The brakes may not function at all.</span></label>
+          <label><input type="radio" name="q15" value="b" /><span>b. The brakes may lock and stop the vehicle suddenly.</span></label>
+          <label><input type="radio" name="q15" value="c" /><span>c. The stopping distance will increase significantly.</span></label>
+        </div>
+        <div id="f15" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>16. When making a left turn at an intersection, what is the correct procedure?</h3>
+        <div class="options">
+          <label><input type="radio" name="q16" value="a" /><span>a. Move halfway into the intersection and gradually edge into oncoming traffic.</span></label>
+          <label><input type="radio" name="q16" value="b" /><span>b. Check for cross traffic and yield to oncoming vehicles.</span></label>
+          <label><input type="radio" name="q16" value="c" /><span>c. Signal as you begin turning and accelerate through the turn.</span></label>
+        </div>
+        <div id="f16" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <h3>17. When an emergency vehicle with flashing lights and a sounding siren is approaching, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q17" value="a" /><span>a. Slow down and remain in your lane.</span></label>
+          <label><input type="radio" name="q17" value="b" /><span>b. Move to the side of the road and stop.</span></label>
+          <label><input type="radio" name="q17" value="c" /><span>c. Continue driving until directed otherwise by the emergency vehicle driver.</span></label>
+        </div>
+        <div id="f17" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>18. If the signal lights at a railroad crossing are not indicating that a train is coming, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q18" value="a" /><span>a. Increase speed and cross the tracks quickly.</span></label>
+          <label><input type="radio" name="q18" value="b" /><span>b. Slow down and check both directions before crossing.</span></label>
+          <label><input type="radio" name="q18" value="c" /><span>c. Continue driving at the same speed.</span></label>
+        </div>
+        <div id="f18" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>19. When driving at night, what is the most important safety practice?</h3>
+        <div class="options">
+          <label><input type="radio" name="q19" value="a" /><span>a. Be prepared to brake more quickly.</span></label>
+          <label><input type="radio" name="q19" value="b" /><span>b. Drive within the range of your vehicle’s headlights.</span></label>
+          <label><input type="radio" name="q19" value="c" /><span>c. Use high-beam headlights at all times.</span></label>
+        </div>
+        <div id="f19" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>20. When should you turn on your vehicle’s headlights?</h3>
+        <div class="options">
+          <label><input type="radio" name="q20" value="a" /><span>a. Anytime it is difficult to see or be seen.</span></label>
+          <label><input type="radio" name="q20" value="b" /><span>b. Only at night and during the day when it is raining.</span></label>
+          <label><input type="radio" name="q20" value="c" /><span>c. Only between dusk and dawn.</span></label>
+        </div>
+        <div id="f20" class="feedback"></div>
+      </div>
+      </div>
+      <div class="question-set" data-set="3">
+      <div class="question">
+        <h3>21. If an oncoming driver fails to dim their high-beam headlights, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q21" value="a" /><span>a. Look directly at the center of the road until the vehicle passes.</span></label>
+          <label><input type="radio" name="q21" value="b" /><span>b. Focus on the right edge of your lane until the vehicle passes.</span></label>
+          <label><input type="radio" name="q21" value="c" /><span>c. Flash your headlights to signal them to dim their lights.</span></label>
+        </div>
+        <div id="f21" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>22. Whether riding in the front or rear seat of a motor vehicle, safety belts must be worn by:</h3>
+        <div class="options">
+          <label><input type="radio" name="q22" value="a" /><span>a. Children ages 4 to 8.</span></label>
+          <label><input type="radio" name="q22" value="b" /><span>b. Children ages 4 to 12.</span></label>
+          <label><input type="radio" name="q22" value="c" /><span>c. Children ages 4 to 16.</span></label>
+        </div>
+        <div id="f22" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>23. Michigan law requires headlights to be used when visibility is reduced so that people and vehicles cannot be clearly seen at a distance of:</h3>
+        <div class="options">
+          <label><input type="radio" name="q23" value="a" /><span>a. 500 feet.</span></label>
+          <label><input type="radio" name="q23" value="b" /><span>b. 750 feet.</span></label>
+          <label><input type="radio" name="q23" value="c" /><span>c. 1,000 feet.</span></label>
+        </div>
+        <div id="f23" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>24. What does a red and white triangular traffic sign at an intersection indicate?</h3>
+        <div class="options">
+          <label><input type="radio" name="q24" value="a" /><span>a. Slow down and be prepared to stop.</span></label>
+          <label><input type="radio" name="q24" value="b" /><span>b. Come to a complete stop.</span></label>
+          <label><input type="radio" name="q24" value="c" /><span>c. Yield the right-of-way.</span></label>
+        </div>
+        <div id="f24" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>25. When approaching a railroad crossing that does not have a signal or gate, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q25" value="a" /><span>a. Slow down and check both directions before crossing.</span></label>
+          <label><input type="radio" name="q25" value="b" /><span>b. Stop completely and listen for a train.</span></label>
+          <label><input type="radio" name="q25" value="c" /><span>c. Continue across at a normal speed.</span></label>
+        </div>
+        <div id="f25" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>26. If your vehicle’s brakes fail completely, how can you attempt to stop safely?</h3>
+        <div class="options">
+          <label><input type="radio" name="q26" value="a" /><span>a. Gradually apply the parking brake.</span></label>
+          <label><input type="radio" name="q26" value="b" /><span>b. Turn off the engine immediately.</span></label>
+          <label><input type="radio" name="q26" value="c" /><span>c. Shift the vehicle into park while moving.</span></label>
+        </div>
+        <div id="f26" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>27. To allow yourself enough time to respond to situations while driving, how far ahead should you look on the road?</h3>
+        <div class="options">
+          <label><input type="radio" name="q27" value="a" /><span>a. About 4 seconds ahead.</span></label>
+          <label><input type="radio" name="q27" value="b" /><span>b. About 8 seconds ahead.</span></label>
+          <label><input type="radio" name="q27" value="c" /><span>c. About 12 seconds ahead.</span></label>
+        </div>
+        <div id="f27" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>28. Motorcycle drivers:</h3>
+        <div class="options">
+          <label><input type="radio" name="q28" value="a" /><span>a. May pass on the right on a two-lane road.</span></label>
+          <label><input type="radio" name="q28" value="b" /><span>b. Must be given full use of a lane.</span></label>
+          <label><input type="radio" name="q28" value="c" /><span>c. May share a lane alongside a car.</span></label>
+        </div>
+        <div id="f28" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>29. While driving, your vehicle’s hood suddenly opens and blocks your view. What should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q29" value="a" /><span>a. Stop immediately in the roadway.</span></label>
+          <label><input type="radio" name="q29" value="b" /><span>b. Look through the lower portion or side of the windshield and pull over safely.</span></label>
+          <label><input type="radio" name="q29" value="c" /><span>c. Slam on the brakes and stop as quickly as possible.</span></label>
+        </div>
+        <div id="f29" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>30. You are driving on a two-way street and approach a stopped school bus with red lights flashing. What must you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q30" value="a" /><span>a. Stop at least 20 feet from the bus and remain stopped until the lights are turned off.</span></label>
+          <label><input type="radio" name="q30" value="b" /><span>b. Slow down and be prepared to stop if children are present.</span></label>
+          <label><input type="radio" name="q30" value="c" /><span>c. Continue driving carefully to avoid traffic congestion.</span></label>
+        </div>
+        <div id="f30" class="feedback"></div>
+      </div>
+      </div>
+      <div class="question-set" data-set="4">
+      <div class="question">
+        <h3>31. At an intersection where trees or buildings block your view to either side, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q31" value="a" /><span>a. Stop at the intersection, then move forward slowly to improve visibility.</span></label>
+          <label><input type="radio" name="q31" value="b" /><span>b. Stop near the center of the intersection and proceed when clear.</span></label>
+          <label><input type="radio" name="q31" value="c" /><span>c. Stop and sound your horn to alert other drivers before proceeding.</span></label>
+        </div>
+        <div id="f31" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>32. If you cannot stop in time to avoid hitting another vehicle, what is the best course of action?</h3>
+        <div class="options">
+          <label><input type="radio" name="q32" value="a" /><span>a. Gradually slow down and then make contact.</span></label>
+          <label><input type="radio" name="q32" value="b" /><span>b. Try to steer around the vehicle and avoid braking.</span></label>
+          <label><input type="radio" name="q32" value="c" /><span>c. Release the accelerator and apply the brakes firmly.</span></label>
+        </div>
+        <div id="f32" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>33. You are driving in heavy traffic, and children in the back seat ask you to change the radio station. What should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q33" value="a" /><span>a. Refuse the request until it is safe to do so.</span></label>
+          <label><input type="radio" name="q33" value="b" /><span>b. Change the station when asked.</span></label>
+          <label><input type="radio" name="q33" value="c" /><span>c. Ask someone else in the vehicle to adjust it.</span></label>
+        </div>
+        <div id="f33" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>34. When approaching a railroad crossing with flashing signals and ringing bells, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q34" value="a" /><span>a. Look both ways and proceed if the train is far away.</span></label>
+          <label><input type="radio" name="q34" value="b" /><span>b. Stop and wait until the gates rise and signals stop.</span></label>
+          <label><input type="radio" name="q34" value="c" /><span>c. Proceed slowly once the train has passed.</span></label>
+        </div>
+        <div id="f34" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>35. When entering a freeway from an entrance ramp, how should you check for traffic?</h3>
+        <div class="options">
+          <label><input type="radio" name="q35" value="a" /><span>a. Take quick glances over your shoulder.</span></label>
+          <label><input type="radio" name="q35" value="b" /><span>b. Use mirrors and check over your shoulder for blind spots.</span></label>
+          <label><input type="radio" name="q35" value="c" /><span>c. Rely only on the outside rearview mirror.</span></label>
+        </div>
+        <div id="f35" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>36. When approaching a freeway entrance ramp on your right, how should you make room for vehicles entering the freeway?</h3>
+        <div class="options">
+          <label><input type="radio" name="q36" value="a" /><span>a. Flash your headlights to alert the other driver.</span></label>
+          <label><input type="radio" name="q36" value="b" /><span>b. Move to the left lane to allow space for merging vehicles.</span></label>
+          <label><input type="radio" name="q36" value="c" /><span>c. Maintain your speed and remain in the right lane.</span></label>
+        </div>
+        <div id="f36" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>37. Large trucks have several blind spots. To avoid these blind spots, drivers should:</h3>
+        <div class="options">
+          <label><input type="radio" name="q37" value="a" /><span>a. Stay on the left side of the truck.</span></label>
+          <label><input type="radio" name="q37" value="b" /><span>b. Drive directly in front of the truck.</span></label>
+          <label><input type="radio" name="q37" value="c" /><span>c. Increase the following distance behind the truck.</span></label>
+        </div>
+        <div id="f37" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>38. You should slow down when approaching an intersection if:</h3>
+        <div class="options">
+          <label><input type="radio" name="q38" value="a" /><span>a. There are pedestrians near the corner.</span></label>
+          <label><input type="radio" name="q38" value="b" /><span>b. A driver behind you is honking.</span></label>
+          <label><input type="radio" name="q38" value="c" /><span>c. Another vehicle is following closely behind you.</span></label>
+        </div>
+        <div id="f38" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>39. If you are driving and it begins to rain, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q39" value="a" /><span>a. Continue driving at the same speed unless the rain becomes heavy.</span></label>
+          <label><input type="radio" name="q39" value="b" /><span>b. Be cautious, as rain can make roads slippery.</span></label>
+          <label><input type="radio" name="q39" value="c" /><span>c. Look for the nearest rest area in case conditions worsen.</span></label>
+        </div>
+        <div id="f39" class="feedback"></div>
+      </div>
+      <div class="question">
+        <h3>40. When preparing to pass another vehicle on a divided highway, what should you do?</h3>
+        <div class="options">
+          <label><input type="radio" name="q40" value="a" /><span>a. Turn on your high-beam headlights and leave them on during the pass.</span></label>
+          <label><input type="radio" name="q40" value="b" /><span>b. Stay beside the other vehicle until the driver notices you.</span></label>
+          <label><input type="radio" name="q40" value="c" /><span>c. Move into the passing lane well before overtaking the vehicle.</span></label>
+        </div>
+        <div id="f40" class="feedback"></div>
+      </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="submitBtn">Submit this set</button>
+      </div>
+    </form>
+
+    <div id="result" class="result" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const NUM_SETS = 4;
+    const QUESTIONS_PER_SET = 10;
+    const TIMER_PER_SET = Math.floor((50 * 60) / NUM_SETS);
+
+    const answers = {
+      q1: "b", q2: "a", q3: "a", q4: "b", q5: "a", q6: "c", q7: "b", q8: "c",
+      q9: "a", q10: "b", q11: "a", q12: "c", q13: "b", q14: "b", q15: "c", q16: "b",
+      q17: "b", q18: "b", q19: "b", q20: "a", q21: "b", q22: "c", q23: "a", q24: "c", q25: "a", q26: "a", q27: "c",
+      q28: "b", q29: "b", q30: "a", q31: "a", q32: "c", q33: "a", q34: "b", q35: "b",
+      q36: "b", q37: "c", q38: "a", q39: "b", q40: "c"
+    };
+
+    const explanations = {
+      q1: "Correct answer: b. Stop only if there is enough room and you cannot safely leave the roadway.",
+      q2: "Correct answer: a. A flashing yellow signal means proceed with caution.",
+      q3: "Correct answer: a. Large trucks need extra space because they make wide turns.",
+      q4: "Correct answer: b. Even one alcoholic drink can reduce driving ability.",
+      q5: "Correct answer: a. In hazardous weather, avoid distractions and let the phone ring.",
+      q6: "Correct answer: c. When turning left, you must yield to oncoming traffic.",
+      q7: "Correct answer: b. The default speed limit is 45 mph unless otherwise posted.",
+      q8: "Correct answer: c. Steer in the direction you want the vehicle to go.",
+      q9: "Correct answer: a. Always check blind spots by turning your head.",
+      q10: "Correct answer: b. Increase distance from the vehicle in front during rain.",
+      q11: "Correct answer: a. Low beams improve visibility in snow.",
+      q12: "Correct answer: c. Adjust to see just the edge of your vehicle.",
+      q13: "Correct answer: b. Return when you can see both headlights.",
+      q14: "Correct answer: b. Always stop for pedestrians with a white cane or guide dog.",
+      q15: "Correct answer: c. Wet roads increase stopping distance.",
+      q16: "Correct answer: b. Yield to oncoming traffic when turning left.",
+      q17: "Correct answer: b. Pull to the side and stop for an emergency vehicle.",
+      q18: "Correct answer: b. Always slow down and check both ways at railroad crossings.",
+      q19: "Correct answer: b. Drive only as fast as your headlights allow you to see safely.",
+      q20: "Correct answer: a. Use headlights whenever visibility is poor.",
+      q21: "Correct answer: b. Looking toward the right edge helps reduce glare.",
+      q22: "Correct answer: c. Children ages 4 to 16 must wear safety belts.",
+      q23: "Correct answer: a. Michigan law requires headlights when visibility is below 500 feet.",
+      q24: "Correct answer: c. A red and white triangle means yield.",
+      q25: "Correct answer: a. Slow down and check both directions before crossing.",
+      q26: "Correct answer: a. Gradually applying the parking brake may help stop safely.",
+      q27: "Correct answer: c. Look about 12 seconds ahead for better reaction time.",
+      q28: "Correct answer: b. Motorcycles must be given full use of a lane.",
+      q29: "Correct answer: b. Look through any available opening and pull over safely.",
+      q30: "Correct answer: a. Stop at least 20 feet away and wait until the lights are off.",
+      q31: "Correct answer: a. Stop first, then move forward slowly to see clearly.",
+      q32: "Correct answer: c. Release the accelerator and brake firmly while maintaining control.",
+      q33: "Correct answer: a. Avoid distractions until it is safe.",
+      q34: "Correct answer: b. Stop until gates rise and warning signals stop.",
+      q35: "Correct answer: b. Use mirrors and check over your shoulder before merging.",
+      q36: "Correct answer: b. Move to the left lane to create space for merging vehicles.",
+      q37: "Correct answer: c. Increasing following distance keeps you out of blind spots.",
+      q38: "Correct answer: a. Pedestrians near intersections require slowing down.",
+      q39: "Correct answer: b. Rain reduces traction; drive cautiously.",
+      q40: "Correct answer: c. Enter the passing lane early for a safe, smooth pass."
+    };
+
+    function getRange(setNum) {
+      const start = (setNum - 1) * QUESTIONS_PER_SET + 1;
+      const end = setNum * QUESTIONS_PER_SET;
+      return [start, end];
+    }
+
+    function qKeysForSet(setNum) {
+      const [a, b] = getRange(setNum);
+      const keys = [];
+      for (let i = a; i <= b; i++) keys.push("q" + i);
+      return keys;
+    }
+
+    const form = document.getElementById("quizForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const timerEl = document.getElementById("timer");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const progressFill = document.getElementById("progressFill");
+    const timeUpBanner = document.getElementById("timeUpBanner");
+    const brandSubtitle = document.getElementById("brandSubtitle");
+
+    let currentSet = 1;
+    const setRemaining = {};
+    const setSubmitted = {};
+    const setTimedOut = {};
+    const setScores = {};
+
+    for (let s = 1; s <= NUM_SETS; s++) {
+      setRemaining[s] = TIMER_PER_SET;
+      setSubmitted[s] = false;
+      setTimedOut[s] = false;
+    }
+
+    let timerId = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function updateProgress() {
+      const [a, b] = getRange(currentSet);
+      let answered = 0;
+      for (let i = a; i <= b; i++) {
+        if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+      }
+      progressFill.style.width = (answered / QUESTIONS_PER_SET) * 100 + "%";
+    }
+
+    function updateTimerVisuals() {
+      const r = Math.max(0, setRemaining[currentSet]);
+      timerDisplay.textContent = formatTime(r);
+      timerEl.classList.remove("warning", "danger");
+      if (!setSubmitted[currentSet] && r <= 60 && r > 0) timerEl.classList.add("danger");
+      else if (!setSubmitted[currentSet] && r <= 5 * 60 && r > 0) timerEl.classList.add("warning");
+    }
+
+    function refreshResultPanel() {
+      const result = document.getElementById("result");
+      if (setSubmitted[currentSet] && setScores[currentSet]) {
+        const { score, total, fromTimeout } = setScores[currentSet];
+        const pct = Math.round((score / total) * 100);
+        result.classList.add("visible");
+        result.innerHTML =
+          `Set ${currentSet}: ${score} out of ${total} (${pct}%)` +
+          (fromTimeout
+            ? '<p class="sub">Time ran out — this set was submitted automatically.</p>'
+            : '<p class="sub">Review explanations in this set’s questions above.</p>');
+      } else {
+        result.classList.remove("visible");
+        result.innerHTML = "";
+      }
+    }
+
+    function showSet(n) {
+      currentSet = n;
+      document.querySelectorAll(".question-set").forEach(function (el) {
+        el.classList.toggle("active", Number(el.dataset.set) === n);
+      });
+      document.querySelectorAll(".set-tab").forEach(function (btn) {
+        const on = Number(btn.dataset.set) === n;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const range = getRange(n);
+      brandSubtitle.textContent = "Set " + n + " of 4 · Questions " + range[0] + "–" + range[1];
+      submitBtn.disabled = setSubmitted[n];
+      timeUpBanner.classList.toggle("visible", setTimedOut[n]);
+      updateProgress();
+      updateTimerVisuals();
+      refreshResultPanel();
+    }
+
+    function checkAnswers(fromTimeout) {
+      if (setSubmitted[currentSet]) return;
+      setSubmitted[currentSet] = true;
+      if (fromTimeout) setTimedOut[currentSet] = true;
+
+      let score = 0;
+      const keys = qKeysForSet(currentSet);
+      const total = keys.length;
+
+      for (let i = 0; i < keys.length; i++) {
+        const q = keys[i];
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        const feedback = document.getElementById("f" + q.substring(1));
+        if (selected && selected.value === answers[q]) {
+          score++;
+          feedback.textContent = "Correct. " + explanations[q];
+          feedback.className = "feedback correct";
+        } else {
+          feedback.textContent = "Incorrect. " + explanations[q];
+          feedback.className = "feedback incorrect";
+        }
+      }
+
+      const setEl = document.querySelector('.question-set[data-set="' + currentSet + '"]');
+      if (setEl) setEl.classList.add("quiz-submitted");
+
+      const tab = document.querySelector('.set-tab[data-set="' + currentSet + '"]');
+      if (tab) tab.classList.add("done");
+
+      submitBtn.disabled = true;
+      setScores[currentSet] = { score: score, total: total, fromTimeout: !!fromTimeout };
+
+      refreshResultPanel();
+
+      if (fromTimeout) {
+        timeUpBanner.classList.add("visible");
+        timeUpBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function tick() {
+      if (setSubmitted[currentSet]) return;
+      if (setRemaining[currentSet] <= 0) return;
+      setRemaining[currentSet]--;
+      updateTimerVisuals();
+      if (setRemaining[currentSet] <= 0) {
+        checkAnswers(true);
+      }
+    }
+
+    function allSetsDone() {
+      for (let s = 1; s <= NUM_SETS; s++) {
+        if (!setSubmitted[s]) return false;
+      }
+      return true;
+    }
+
+    submitBtn.addEventListener("click", function () {
+      checkAnswers(false);
+    });
+
+    document.querySelectorAll(".set-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        showSet(Number(btn.dataset.set));
+      });
+    });
+
+    form.addEventListener("change", function (e) {
+      if (e.target.matches('input[type="radio"]')) updateProgress();
+    });
+
+    timerId = setInterval(function () {
+      tick();
+      if (allSetsDone() && timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }, 1000);
+
+    showSet(1);
+  </script>
+</body>
+</html>
